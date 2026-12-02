@@ -1,0 +1,25 @@
+---
+import Layout from './Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title: string; heading: string; description: string; structuredData?: Record<string, unknown> }
+const { title, heading, description, structuredData } = Astro.props;
+---
+<Layout title={`${title} | INGENIUM`} description={description} structuredData={structuredData}>
+  <Header />
+  <main>
+    <header class="page-heading">
+      <div><a href="/">INGENIUM</a><h1>{heading}</h1><p>{description}</p></div>
+    </header>
+    <slot />
+  </main>
+  <Footer />
+</Layout>
+<style>
+  .page-heading { padding: 132px max(24px, 6vw) 40px; background: var(--brand-navy); color: var(--bg); }
+  .page-heading > div { max-width: 1280px; margin-inline: auto; }
+  .page-heading a { font-size: var(--text-small); color: var(--accent-on-dark); }
+  h1 { max-width: 24ch; margin: 20px 0 16px; color: inherit; font: 700 clamp(36px,5vw,64px)/1.08 var(--font-heading); letter-spacing: -.04em; text-wrap: balance; }
+  p { max-width: 64ch; margin: 0; color: #e0e5ed; }
+  @media (max-width: 767px) { .page-heading { padding: 112px 20px 32px; } h1 { font-size: clamp(32px,8.5vw,44px); } }
+</style>

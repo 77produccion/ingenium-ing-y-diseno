@@ -3,18 +3,49 @@ import '../styles/global.css';
 import ScrollReveals from '../components/ScrollReveals.astro';
 import FloatingSocials from '../components/FloatingSocials.astro';
 import PrivacyNotice from '../components/PrivacyNotice.astro';
+import { SITE_NAME, SITE_URL, absoluteUrl, sitePages } from '../lib/site';
+import { PROJECTS_EMAIL, MANAGEMENT_EMAIL } from '../lib/contact';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  image?: string;
+  structuredData?: Record<string, unknown>;
 }
 
 const {
   title = "INGENIUM — Ingeniería y Diseño",
   description = "Ingeniería especializada para planear y ejecutar proyectos con claridad y rigor técnico.",
   noindex = false,
+  image = '/assets/hero/campo-madero/SaveClip.App_656213273_18093649393869415_3670939555735419697_n.webp',
+  structuredData,
 } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = absoluteUrl(path);
+const organization = {
+  '@type': 'ProfessionalService', '@id': `${SITE_URL}/#organization`,
+  name: SITE_NAME, legalName: 'INGENIUM Ingeniería & Diseño SAS', url: SITE_URL,
+  logo: absoluteUrl('/assets/logos/ingenium-header-white.webp'),
+  image: absoluteUrl(image), telephone: '+573244934941',
+  email: [PROJECTS_EMAIL, MANAGEMENT_EMAIL],
+  address: { '@type': 'PostalAddress', streetAddress: 'Cl 13 N #11-13, Oficina 703', addressLocality: 'Armenia', addressRegion: 'Quindío', addressCountry: 'CO' },
+  sameAs: ['https://www.facebook.com/people/Ingenium-Ingenier%C3%ADa-Dise%C3%B1o/61571403733058/', 'https://www.instagram.com/ingenium.inf/'],
+};
+const breadcrumbItems = [
+  { name: 'Inicio', item: SITE_URL + '/' },
+  ...(path.startsWith('/proyectos/') ? [{ name: 'Proyectos', item: absoluteUrl('/proyectos') }] : []),
+  ...(path !== '/' ? [{ name: sitePages.find(page => page.path === path)?.label ?? title.split(' | ')[0], item: canonical }] : []),
+];
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [organization,
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: SITE_NAME, inLanguage: 'es-CO', publisher: { '@id': organization['@id'] } },
+    { '@type': 'WebPage', '@id': canonical + '#webpage', url: canonical, name: title, description, inLanguage: 'es-CO', isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': organization['@id'] } },
+    { '@type': 'BreadcrumbList', itemListElement: breadcrumbItems.map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })) },
+    ...(structuredData ? [structuredData] : []),
+  ],
+};
 ---
 
 <!doctype html>
@@ -24,6 +55,20 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f3ec" />
     <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absoluteUrl(image)} />
+    <meta property="og:image:alt" content={SITE_NAME} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteUrl(image)} />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png" />
@@ -38,5 +83,13 @@ const {
     <FloatingSocials />
     <PrivacyNotice />
     <ScrollReveals />
+    <script>
+      // Preserve inbound links saved before the move to crawlable subpages.
+      if (location.pathname === '/') {
+        const legacyRoutes: Record<string, string> = { '#servicios': '/servicios', '#proyectos': '/proyectos', '#equipo': '/equipo', '#contacto': '/contacto', '#nosotros': '/nosotros' };
+        const destination = legacyRoutes[location.hash];
+        if (destination) location.replace(destination);
+      }
+    </script>
   </body>
 </html>

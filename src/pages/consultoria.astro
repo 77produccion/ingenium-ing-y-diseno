@@ -1,5 +1,6 @@
 ---
 import ServiceDetail from '../components/ServiceDetail.astro';
+import { designProjects } from '../lib/design-projects';
 
 import { consultingGalleries, consultingHero } from '../lib/consultoria-media.mjs';
 ---
@@ -13,6 +14,7 @@ import { consultingGalleries, consultingHero } from '../lib/consultoria-media.mj
   heroVideo={consultingHero.video}
   heroVideoCompact={consultingHero.compactVideo}
   imageAlt="Equipo técnico trabajando en una estructura de ingeniería"
+  projects={designProjects.map(project => ({ ...project, images: project.gallery }))}
   serviceColumns={4}
   visualServices
   services={[

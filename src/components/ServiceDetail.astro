@@ -5,6 +5,8 @@ import Footer from './Footer.astro';
 import Icon from './Icon.astro';
 import ServiceCards from './ServiceCards.astro';
 import type { VisualService } from './ServiceCards.astro';
+import ProjectExperience from './ProjectExperience.astro';
+import { SITE_URL, absoluteUrl } from '../lib/site';
 
 interface Props {
   title: string;
@@ -24,7 +26,7 @@ interface Props {
 const { title, category, description, image, imageCompact, imageAlt, services, projects = [], serviceColumns = 2, visualServices = false, heroVideo, heroVideoCompact } = Astro.props;
 ---
 
-<Layout title={`INGENIUM — ${title}`} description={description}>
+<Layout title={`${title} en ingeniería | INGENIUM`} description={description} image={image} structuredData={{ '@type': 'Service', name: title, description, serviceType: services.map(service => service.title), url: absoluteUrl(Astro.url.pathname), provider: { '@id': `${SITE_URL}/#organization` } }}>
   <Header />
   <main class:list={['service-detail', { 'service-detail--visual': visualServices }]} data-header-theme="dark">
     <section class="service-detail__hero">
@@ -39,7 +41,7 @@ const { title, category, description, image, imageCompact, imageAlt, services, p
         <h1>{title}</h1>
         <div class="service-detail__rule"></div>
         <p class="service-detail__description">{description}</p>
-        {!visualServices && <a href="/#contacto">Hablemos de tu proyecto <Icon name="arrowUpRight" /></a>}
+        {!visualServices && <a href="/contacto">Hablemos de tu proyecto <Icon name="arrowUpRight" /></a>}
       </div>
     </section>
     <section class="service-detail__approach" aria-label="Nuestros servicios">
@@ -62,46 +64,7 @@ const { title, category, description, image, imageCompact, imageAlt, services, p
         ))}
       </div>}
     </section>
-    {projects.length > 0 && (
-      <section class="service-detail__projects" aria-labelledby="service-projects-title">
-        <header class="service-detail__projects-heading">
-          <div>
-            <p>INGENIUM / PROYECTOS</p>
-            <h2 id="service-projects-title">Experiencia que toma forma.</h2>
-          </div>
-          <a href="/#proyectos">Ver portafolio completo <Icon name="arrowUpRight" /></a>
-        </header>
-        <div class="service-detail__project-grid">
-          {projects.map((project) => (
-            <article class="service-detail__project" data-project-card>
-              <div class="service-detail__project-image" data-image-slot={project.slug}>
-                {project.images?.length ? (
-                  <>
-                    <img class="service-detail__project-cover" data-project-main src={project.images[0]} alt={project.imageAlt ?? project.title} loading="lazy" decoding="async" />
-                    {project.images[1] && (
-                      <button class="service-detail__project-detail" type="button" data-image-swap aria-label={`Intercambiar imagen de ${project.title}`}>
-                        <img src={project.images[1]} alt={`${project.imageAlt ?? project.title}, vista alternativa`} loading="lazy" decoding="async" />
-                      </button>
-                    )}
-                  </>
-                ) : (
-                  <div class="service-detail__image-placeholder" aria-label={`Espacio reservado para la imagen de ${project.title}`}>
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <rect x="3" y="3" width="18" height="18" rx="2" />
-                      <circle cx="8.5" cy="8.5" r="1.5" />
-                      <path d="m21 15-5-5L5 21" />
-                    </svg>
-                    <span>Imagen por agregar</span>
-                  </div>
-                )}
-              </div>
-              <h3>{project.title}</h3>
-            </article>
-          ))}
-        </div>
-        <a class="service-detail__back" href="/#servicios">Volver a servicios <Icon name="arrowUpRight" /></a>
-      </section>
-    )}
+    {projects.length > 0 && <ProjectExperience projects={projects} />}
   </main>
   <Footer />
 </Layout>
@@ -370,208 +333,15 @@ const { title, category, description, image, imageCompact, imageAlt, services, p
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .service-detail__projects {
-    background: #fff;
-  }
-
-  .service-detail__projects-heading {
-    display: flex;
-    max-width: 1180px;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 28px;
-    margin: 0 auto 32px;
-  }
-
-  .service-detail__projects-heading > a {
-    flex: 0 0 auto;
-    padding-bottom: 7px;
-    border-bottom: 1px solid rgba(19, 36, 67, 0.5);
-    color: var(--brand-navy);
-    font-size: var(--text-label);
-  }
-
-  .service-detail__project-grid {
-    display: grid;
-    max-width: 1180px;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(14px, 2vw, 24px);
-    margin-inline: auto;
-  }
-
-  .service-detail__project {
-    grid-column: span 4;
-    min-width: 0;
-  }
-
-  .service-detail__project:nth-child(1),
-  .service-detail__project:nth-child(2),
-  .service-detail__project:nth-child(6),
-  .service-detail__project:nth-child(7) {
-    grid-column: span 6;
-  }
-
-  .service-detail__project-image {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    padding: 8px;
-    background: linear-gradient(145deg, #f6f5f0, #e6e4dc);
-  }
-
-  .service-detail__project:nth-child(1) .service-detail__project-image,
-  .service-detail__project:nth-child(2) .service-detail__project-image,
-  .service-detail__project:nth-child(6) .service-detail__project-image,
-  .service-detail__project:nth-child(7) .service-detail__project-image {
-    aspect-ratio: 16 / 9;
-  }
-
-  .service-detail__project-image > img {
-    display: block;
-    object-fit: contain;
-    background: #fff;
-    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  .service-detail__project-cover {
-    width: 100%;
-    height: 100%;
-  }
-
-  .service-detail__project-detail {
-    position: absolute;
-    right: 18px;
-    bottom: 18px;
-    display: block;
-    width: clamp(82px, 12vw, 150px);
-    height: clamp(68px, 9vw, 112px);
-    padding: 3px;
-    border: 1px solid rgba(26, 43, 81, 0.12);
-    background: #fff;
-    box-shadow: 0 8px 22px rgba(26, 43, 81, 0.16);
-    cursor: pointer;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .service-detail__project-detail:hover,
-  .service-detail__project-detail:focus-visible {
-    z-index: 1;
-    box-shadow: 0 12px 28px rgba(26, 43, 81, 0.24);
-    transform: translateY(-3px);
-  }
-
-  .service-detail__project-detail img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #fff;
-  }
-
-  .service-detail__project:hover .service-detail__project-image > img {
-    transform: scale(1.025);
-  }
-
-  .service-detail__image-placeholder {
-    display: flex;
-    width: 100%;
-    height: 100%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    border: 1px dashed rgba(19, 36, 67, 0.28);
-    color: rgba(19, 36, 67, 0.58);
-    font: 700 var(--text-small) / 1.5 var(--font-body);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .service-detail__image-placeholder svg {
-    width: 28px;
-    height: 28px;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.5;
-  }
-
-  .service-detail__project h3 {
-    margin: 14px 0 0;
-    color: var(--brand-navy);
-    font: 700 clamp(18px, 2.2vw, 25px) / 1.25 var(--font-heading);
-    letter-spacing: -0.025em;
-  }
-
-  .service-detail__back {
-    margin-top: 38px;
-    border-color: rgba(19, 36, 67, 0.45);
-    color: var(--brand-navy);
-  }
-
-  .service-detail__back span {
-    color: var(--brand-orange);
-  }
-
-  @media (max-width: 700px) {
-    .service-detail__hero {
-      min-height: 78svh;
-      padding-inline: 7vw;
-    }
-
-    .service-detail__hero h1 {
-      font-size: clamp(2.25rem, 11.8vw, 4rem);
-      line-height: 1.05;
-    }
-
-    .service-detail__approach,
-    .service-detail__projects {
-      padding-inline: 7vw;
-    }
-
-    .service-detail__services,
-    .service-detail__services[data-columns="4"] {
-      grid-template-columns: 1fr;
-    }
-
+  @media (max-width: 767px) {
+    .service-detail__hero { min-height: 70svh; padding: 132px 20px 44px; }
+    .service-detail__hero h1 { font-size: clamp(36px,11vw,64px); line-height: 1.05; }
+    .service-detail__approach { padding: 36px 20px; }
+    .service-detail__services, .service-detail__services[data-columns="4"] { grid-template-columns: 1fr; }
     .service-detail__service summary { min-height: 0; }
-
-    .service-detail__service-copy p {
-      padding-left: 54px;
-      font-size: 1rem;
-    }
-
-    .service-detail__project-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .service-detail__project,
-    .service-detail__project:nth-child(n) {
-      grid-column: auto;
-    }
-
-    .service-detail__project-image,
-    .service-detail__project:nth-child(n) .service-detail__project-image {
-      aspect-ratio: 16 / 10;
-    }
-
-    .service-detail__projects-heading {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .service-detail__project-grid {
-      gap: 24px;
-    }
-
-    .service-detail__project-detail { right: 14px; bottom: 14px; }
   }
-
-  @media (min-width: 701px) and (max-width: 1100px) {
-    .service-detail__services[data-columns="4"] {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  @media (min-width: 768px) and (max-width: 1100px) {
+    .service-detail__services[data-columns="4"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
   }
 </style>
 
@@ -617,8 +387,6 @@ const { title, category, description, image, imageCompact, imageAlt, services, p
     }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
 
     cards.forEach((card) => revealObserver?.observe(card));
-    document.removeEventListener('click', swapProjectImages);
-    document.addEventListener('click', swapProjectImages);
   }
 
   function unmountServiceReveals() {
@@ -626,31 +394,6 @@ const { title, category, description, image, imageCompact, imageAlt, services, p
     disposeVideo = undefined;
     revealObserver?.disconnect();
     revealObserver = undefined;
-    document.removeEventListener('click', swapProjectImages);
-  }
-
-  function swapProjectImages(event: MouseEvent) {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const button = target.closest<HTMLButtonElement>('[data-image-swap]');
-    if (!button) return;
-
-    const frame = button.closest<HTMLElement>('.service-detail__project-image');
-    const mainImage = frame?.querySelector<HTMLImageElement>('[data-project-main]');
-    const thumbnail = button.querySelector<HTMLImageElement>('img');
-    if (!mainImage || !thumbnail) return;
-
-    const mainSource = mainImage.getAttribute('src');
-    const mainAlt = mainImage.alt;
-    mainImage.src = thumbnail.src;
-    mainImage.alt = thumbnail.alt;
-    thumbnail.src = mainSource ?? '';
-    thumbnail.alt = mainAlt;
-
-    gsap.fromTo(mainImage,
-      { opacity: 0.72, scale: 0.985 },
-      { opacity: 1, scale: 1, duration: 0.38, ease: 'power2.out', clearProps: 'transform,opacity' },
-    );
   }
 
   mountServiceReveals();

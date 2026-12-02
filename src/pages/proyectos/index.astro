@@ -1,0 +1,9 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import ProjectsSection from '../../components/ProjectsSection.astro';
+import { allProjects, projectPath } from '../../lib/projects';
+import { absoluteUrl } from '../../lib/site';
+---
+<PageLayout title="Proyectos de diseño, construcción y supervisión" heading="Ingeniería que toma forma." description="Explora el portafolio de INGENIUM: obras residenciales, proyectos comerciales, supervisión técnica y referencias exclusivas de diseño." structuredData={{ '@type': 'ItemList', name: 'Portafolio de INGENIUM', itemListElement: allProjects.map((project, index) => ({ '@type': 'ListItem', position: index + 1, name: project.title, url: absoluteUrl(projectPath(project)) })) }}>
+  <ProjectsSection includeDesign showIntro={false} />
+</PageLayout>

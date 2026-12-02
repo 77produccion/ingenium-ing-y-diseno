@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
-const homePrefix = Astro.url.pathname === '/' ? '' : '/';
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (path: string) => currentPath === path || currentPath.startsWith(path + '/');
 ---
 <span class="header-scroll-marker" data-header-scroll-marker aria-hidden="true"></span>
 <header class="site-header">
@@ -13,20 +14,20 @@ const homePrefix = Astro.url.pathname === '/' ? '' : '/';
       <div class="service-menu">
         <button class="service-trigger" aria-expanded="false" aria-controls="service-submenu">Servicios <Icon name="chevronDown" /></button>
         <div class="service-menu__panel" id="service-submenu" inert>
-          <a href="/consultoria">Consultoría</a>
-          <a href="/construccion">Construcción</a>
-          <a href={`${homePrefix}#servicios`}>Todos los servicios</a>
+          <a href="/consultoria" aria-current={isCurrent('/consultoria') ? 'page' : undefined}>Consultoría</a>
+          <a href="/construccion" aria-current={isCurrent('/construccion') ? 'page' : undefined}>Construcción</a>
+          <a href="/servicios" aria-current={isCurrent('/servicios') ? 'page' : undefined}>Todos los servicios</a>
         </div>
       </div>
-      <a href={`${homePrefix}#proyectos`}>Proyectos</a>
+      <a href="/proyectos" aria-current={isCurrent('/proyectos') ? 'page' : undefined}>Proyectos</a>
       <div class="service-menu">
         <button class="service-trigger" aria-expanded="false" aria-controls="about-submenu">Nosotros <Icon name="chevronDown" /></button>
         <div class="service-menu__panel" id="about-submenu" inert>
-          <a href="/nosotros">Conoce INGENIUM</a>
-          <a href={`${homePrefix}#equipo`}>Nuestro equipo</a>
+          <a href="/nosotros" aria-current={isCurrent('/nosotros') ? 'page' : undefined}>Conoce INGENIUM</a>
+          <a href="/equipo" aria-current={isCurrent('/equipo') ? 'page' : undefined}>Nuestro equipo</a>
         </div>
       </div>
-      <a href={`${homePrefix}#contacto`}>Contacto</a>
+      <a href="/contacto" aria-current={isCurrent('/contacto') ? 'page' : undefined}>Contacto</a>
       <button class="talk-trigger" data-contact-open>Hablemos <Icon name="arrowRight" /></button>
     </nav>
   </div>
@@ -36,7 +37,7 @@ const homePrefix = Astro.url.pathname === '/' ? '' : '/';
   <h2 id="contact-dialog-title">¿Cómo quieres<br />comunicarte?</h2>
   <div class="contact-options">
     <a href="https://api.whatsapp.com/send?phone=573244934941" target="_blank" rel="noreferrer" data-contact-whatsapp><Icon name="whatsapp" /><span>WhatsApp</span><Icon name="arrowRight" /></a>
-    <a href={`${homePrefix}#contacto`} data-contact-email><Icon name="mail" /><span>Rellenar formulario</span><Icon name="arrowRight" /></a>
+    <a href="/contacto" data-contact-email><Icon name="mail" /><span>Rellenar formulario</span><Icon name="arrowRight" /></a>
   </div>
 </dialog>
 <script>
@@ -85,10 +86,8 @@ const homePrefix = Astro.url.pathname === '/' ? '' : '/';
   };
   document.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;
-    const trigger = event.target.closest<HTMLElement>('[data-contact-open], a[href]');
-    if (!trigger || trigger.hasAttribute('data-contact-email')) return;
-    const isContactLink = trigger instanceof HTMLAnchorElement && new URL(trigger.href, location.href).hash === '#contacto';
-    if (!trigger.hasAttribute('data-contact-open') && !isContactLink) return;
+    const trigger = event.target.closest<HTMLElement>('[data-contact-open]');
+    if (!trigger) return;
     event.preventDefault(); event.stopImmediatePropagation();
     document.dispatchEvent(new CustomEvent('ingenium:before-contact'));
     setMenu(false);
@@ -98,13 +97,7 @@ const homePrefix = Astro.url.pathname === '/' ? '' : '/';
   dialog.querySelector('[data-contact-close]')?.addEventListener('click', closeDialog);
   dialog.addEventListener('cancel', event => { event.preventDefault(); void closeDialog(); });
   dialog.addEventListener('click', event => { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) void closeDialog(); });
-  dialog.querySelector('[data-contact-email]')?.addEventListener('click', async event => {
-    if (!document.querySelector('#contacto')) { void closeDialog(); return; }
-    event.preventDefault(); await closeDialog();
-    document.querySelector('#contacto')?.scrollIntoView({ behavior: 'smooth' });
-    document.querySelector<HTMLInputElement>('#contact-name')?.focus({ preventScroll: true });
-    history.replaceState(null, '', '#contacto');
-  });
+  dialog.querySelector('[data-contact-email]')?.addEventListener('click', () => void closeDialog());
   dialog.querySelector('[data-contact-whatsapp]')?.addEventListener('click', closeDialog);
 </script>
 <style>
@@ -124,6 +117,7 @@ const homePrefix = Astro.url.pathname === '/' ? '' : '/';
   nav > a, nav button, .home-link { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--text-label); white-space: nowrap; }
   nav > a::after, nav button::after { content: ''; position: absolute; left: 0; bottom: 5px; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
   nav > a:hover::after, nav button:hover::after, nav > a:focus-visible::after, nav button:focus-visible::after { transform: scaleX(1); }
+  nav a[aria-current="page"] { color: var(--accent-on-dark); }
   .site-header a:focus-visible, .site-header button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 8px; }
   .service-menu { position: relative; }
   .service-trigger :global(.icon) { width: 16px; height: 16px; transition: transform .3s; }

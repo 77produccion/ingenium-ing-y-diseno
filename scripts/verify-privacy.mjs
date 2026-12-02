@@ -13,6 +13,10 @@ const routes = [
   'nosotros/index.html',
   'consultoria/index.html',
   'construccion/index.html',
+  'contacto/index.html',
+  'proyectos/index.html',
+  'servicios/index.html',
+  'equipo/index.html',
   'politica-de-datos/index.html',
   'politica-de-cookies/index.html',
   '404.html',
@@ -64,4 +68,4 @@ const noticeScript = await source('components/PrivacyNotice.astro');
 assert.match(noticeScript, /ingenium:privacy-notice/);
 assert.match(noticeScript, /180 \* 24 \* 60 \* 60 \* 1000/, 'Notice retention must match the published 180 days.');
 assert.doesNotMatch(noticeScript, /fetch\(|sendBeacon\(|document\.cookie\s*=/, 'The notice must not transmit its local record or create cookies.');
-console.log('Privacy checks passed: 7 pages, policies, anchors, form authorization and local notice.');
+console.log(`Privacy checks passed: ${routes.length} pages, policies, anchors, form authorization and local notice.`);

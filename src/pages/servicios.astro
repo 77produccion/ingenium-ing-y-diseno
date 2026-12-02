@@ -1,0 +1,11 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import ServicesShowcase from '../components/ServicesShowcase.astro';
+import { SITE_URL } from '../lib/site';
+---
+<PageLayout title="Servicios de ingeniería y construcción" heading="Del diseño a la obra." description="Consultoría en ingeniería, diseño estructural, construcción y supervisión técnica: encuentra el acompañamiento que necesita tu proyecto." structuredData={{ '@type': 'OfferCatalog', name: 'Servicios de INGENIUM', itemListElement: [
+  { '@type': 'OfferCatalog', name: 'Consultoría e ingeniería', url: SITE_URL + '/consultoria' },
+  { '@type': 'OfferCatalog', name: 'Construcción y supervisión', url: SITE_URL + '/construccion' },
+] }}>
+  <ServicesShowcase />
+</PageLayout>

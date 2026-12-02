@@ -13,7 +13,7 @@ import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Layout title="INGENIUM — Ingeniería y Diseño">
+<Layout title="Ingeniería y diseño en Armenia, Quindío | INGENIUM" description="Diseño estructural, consultoría, construcción y supervisión técnica con INGENIUM Ingeniería & Diseño, en Armenia, Quindío.">
   <Header />
   <main id="inicio">
     <Hero />
@@ -28,73 +28,3 @@ import Footer from '../components/Footer.astro';
   </main>
   <Footer />
 </Layout>
-
-<script>
-
-  // Smoothly scroll hero calls to action to their sections, regardless of reduced-motion preference.
-  document.querySelectorAll<HTMLAnchorElement>('[data-smooth-scroll]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      const href = link.getAttribute('href');
-      const target = href ? document.querySelector<HTMLElement>(href) : null;
-      if (!target) return;
-
-      event.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
-
-  // Use a dark header palette over light sections, and a light palette over dark sections.
-  const siteHeader = document.querySelector<HTMLElement>('.topbar');
-  const headerCapsule = document.querySelector<HTMLElement>('.topbar-inner');
-  const siteNavigation = document.querySelector<HTMLElement>('#site-navigation');
-  const categoryLinks = Array.from(
-    siteNavigation?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]:not(.nav-cta), a[href="/nosotros"]') ?? [],
-  );
-  const categoryTargets = categoryLinks.flatMap((link) => {
-    const selector = link.getAttribute('href')?.startsWith('#') ? link.getAttribute('href') : '#nosotros';
-    const target = selector ? document.querySelector<HTMLElement>(selector) : null;
-    return target ? [{ link, target }] : [];
-  });
-  const themedSections = Array.from(document.querySelectorAll<HTMLElement>('[data-header-theme]'));
-  let headerThemeObserver: IntersectionObserver | undefined;
-
-  const observeHeaderTheme = () => {
-    headerThemeObserver?.disconnect();
-    if (!siteHeader || !headerCapsule || themedSections.length === 0) return;
-
-    const markerTop = Math.max(0, Math.round(headerCapsule.getBoundingClientRect().bottom) - 1);
-    const markerHeight = 2;
-    const bottomInset = Math.max(0, window.innerHeight - markerTop - markerHeight);
-
-    headerThemeObserver = new IntersectionObserver(() => {
-      const sectionUnderHeader = themedSections
-        .filter((section) => {
-          const bounds = section.getBoundingClientRect();
-          return bounds.top <= markerTop + markerHeight && bounds.bottom >= markerTop;
-        })
-        .sort((first, second) => second.getBoundingClientRect().top - first.getBoundingClientRect().top)[0];
-
-      if (sectionUnderHeader) {
-        siteHeader.classList.toggle('is-over-light', sectionUnderHeader.dataset.headerTheme === 'light');
-      }
-
-      const activeCategory = categoryTargets
-        .filter(({ target }) => target.getBoundingClientRect().top <= markerTop + markerHeight)
-        .sort((first, second) => second.target.getBoundingClientRect().top - first.target.getBoundingClientRect().top)[0]?.link;
-
-      categoryLinks.forEach((link) => {
-        if (link === activeCategory) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    }, {
-      rootMargin: `-${markerTop}px 0px -${bottomInset}px 0px`,
-      threshold: 0,
-    });
-
-    themedSections.forEach((section) => headerThemeObserver?.observe(section));
-  };
-
-  observeHeaderTheme();
-  window.addEventListener('resize', observeHeaderTheme, { passive: true });
-
-</script>

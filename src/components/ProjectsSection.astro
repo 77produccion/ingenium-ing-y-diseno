@@ -1,174 +1,25 @@
 ---
-import { readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
 import Icon from './Icon.astro';
-
-const getProjectGallery = (folder: string) => {
-  const folderFiles = readdirSync(resolve(process.cwd(), 'public', 'assets', 'proyectos', folder), { withFileTypes: true });
-  return folderFiles
-    .filter((file) => file.isFile() && /\.webp$/i.test(file.name))
-    .sort((first, second) => first.name.localeCompare(second.name, 'es', { numeric: true }))
-    .map((file) => `/assets/proyectos/${encodeURIComponent(folder)}/${encodeURIComponent(file.name)}`);
-};
-
-interface Project {
-  title: string;
-  folder: string;
-  subtitle: string;
-  system: string;
-  scope: string;
-  status: string;
-  cover: string;
-  gallery: string[];
-}
-
-const residentialProjects: Project[] = [
-  {
-    title: 'Casa Tesoro 27 Campestre',
-    folder: 'tesoro-27',
-    subtitle: 'Vivienda de un piso',
-    system: 'Mampostería confinada',
-    scope: 'Construcción integral, de principio a fin',
-    status: 'Finalizada',
-    cover: '/assets/proyectos/tesoro-27/IMG-20250714-WA0011.webp',
-    gallery: [],
-  },
-  {
-    title: 'Casa KAAM',
-    folder: 'casa-kaam',
-    subtitle: 'Vivienda de dos pisos',
-    system: 'Mampostería confinada',
-    scope: 'Construcción integral, de principio a fin',
-    status: 'Finalizada',
-    cover: '/assets/proyectos/casa-kaam/20250109_160420.webp',
-    gallery: [],
-  },
-  {
-    title: 'Casa Gaia',
-    folder: 'casa-diana',
-    subtitle: 'Casa Diana Providencia · Vivienda de dos pisos',
-    system: 'Demolición y mampostería confinada',
-    scope: 'Construcción integral, de principio a fin',
-    status: 'Finalizada',
-    cover: '/assets/proyectos/casa-diana/DJI_20251118095139_0121_D.webp',
-    gallery: [],
-  },
-  {
-    title: 'Casa La Patria Mz 28 Cs 14',
-    folder: 'la-patria',
-    subtitle: 'Vivienda campestre de dos pisos',
-    system: 'Mampostería confinada',
-    scope: 'Construcción integral, de principio a fin',
-    status: 'Finalizada',
-    cover: '/assets/proyectos/la-patria/IMG-20240923-WA0027.webp',
-    gallery: [],
-  },
-  {
-    title: 'Casa La Patria Mz 28 Cs 15',
-    folder: 'mercamos-la-patria',
-    subtitle: 'Vivienda campestre de dos pisos',
-    system: 'Mampostería confinada',
-    scope: 'Construcción integral, de principio a fin',
-    status: 'Finalizada',
-    cover: '/assets/proyectos/mercamos-la-patria/IMG-20250204-WA0055.webp',
-    gallery: [],
-  },
-  {
-    title: 'Aldeas Campestre Casa 38',
-    folder: 'casa-campestre-38',
-    subtitle: 'Vivienda campestre de un piso',
-    system: 'Estructura en pórticos metálicos',
-    scope: 'Construcción integral, de principio a fin',
-    status: 'Finalizada',
-    cover: '/assets/proyectos/casa-campestre-38/IMG-20260416-WA0038.webp',
-    gallery: [],
-  },
-  {
-    title: 'Aldeas Campestre Casa 6',
-    folder: 'casa-campestre-6',
-    subtitle: 'Vivienda campestre de un piso',
-    system: 'Estructura en pórticos metálicos',
-    scope: 'Construcción integral, de principio a fin',
-    status: 'En ejecución',
-    cover: '/assets/proyectos/casa-campestre-6/IMG-20261006-WA0006.webp',
-    gallery: [],
-  },
-];
-
-const technicalProjects: Project[] = [
-  {
-    title: 'Locales Comerciales Granada',
-    folder: 'jorge-castaño',
-    subtitle: 'Jorge Castaño · Edificación de tres pisos',
-    system: 'Sistema aporticado',
-    scope: 'Construcción integral',
-    status: 'En ejecución',
-    cover: '/assets/proyectos/jorge-castaño/20260523_105641.webp',
-    gallery: [],
-  },
-  {
-    title: 'Ampliación Hostal El Viajero',
-    folder: 'ampliacion-el-viajero',
-    subtitle: 'Salento · Ampliación del segundo piso',
-    system: 'Sistema aporticado',
-    scope: 'Construcción integral',
-    status: 'En ejecución',
-    cover: '/assets/proyectos/ampliacion-el-viajero/IMG-20260906-WA0004.webp',
-    gallery: [],
-  },
-  {
-    title: 'Subestación Molinos CHEC',
-    folder: 'subestacion-chec',
-    subtitle: 'Infraestructura energética',
-    system: 'Subestación eléctrica',
-    scope: 'Supervisión técnica independiente',
-    status: '',
-    cover: '/assets/proyectos/subestacion-chec/IMG-20241108-WA0017.webp',
-    gallery: [],
-  },
-  {
-    title: 'Casas Campestres Campomadero',
-    folder: 'campo-madero',
-    subtitle: 'Complejo residencial',
-    system: 'Viviendas campestres',
-    scope: 'Supervisión técnica del proyecto',
-    status: '',
-    cover: '/assets/proyectos/campo-madero/IMG-20240619-WA0006.webp',
-    gallery: [],
-  },
-];
-
-for (const project of [...residentialProjects, ...technicalProjects]) {
-  project.gallery = getProjectGallery(project.folder);
-}
-
-const projectGroups = [
-  {
-    id: 'residencial',
-    title: 'Vivienda campestre y residencial',
-    description: 'Construcción integral',
-    projects: residentialProjects,
-  },
-  {
-    id: 'tecnico',
-    title: 'Comercial, institucional y supervisión técnica',
-    description: 'Obras y acompañamiento especializado',
-    projects: technicalProjects,
-  },
-];
-
-const encodeProject = (project: (typeof residentialProjects)[number] | (typeof technicalProjects)[number]) =>
+import ResponsiveImage from './ResponsiveImage.astro';
+import { projectGroups as workGroups, projectPath } from '../lib/projects';
+import { designProjects } from '../lib/design-projects';
+import type { Project } from '../lib/projects';
+interface Props { includeDesign?: boolean; showIntro?: boolean }
+const { includeDesign = false, showIntro = true } = Astro.props;
+const GroupHeading = showIntro ? 'h3' : 'h2';
+const projectGroups = includeDesign ? [...workGroups, { id: 'diseno', title: 'Proyectos de diseño', description: 'Diseño de ingeniería, sin ejecución de obra', projects: designProjects }] : workGroups;
+const encodeProject = (project: Project) =>
   JSON.stringify(project).replaceAll('&', '\u0026');
 ---
 
-<section class="projects-section" id="proyectos" data-header-theme="light" aria-labelledby="projects-title">
+<section class="projects-section" id="proyectos" data-header-theme="light" aria-label="Portafolio de proyectos">
   <div class="projects-section__inner">
-    <header class="projects-section__intro" data-scroll-reveal>
+    {showIntro && <header class="projects-section__intro" data-scroll-reveal>
       <div data-scroll-reveal data-reveal-style="sweep">
         <h2 id="projects-title">Proyectos</h2>
       </div>
       <p class="projects-section__summary">Obras desarrolladas con criterio técnico, desde la idea hasta su ejecución.</p>
-    </header>
+    </header>}
 
     <div class="projects-groups">
       {projectGroups.map((group) => (
@@ -176,7 +27,7 @@ const encodeProject = (project: (typeof residentialProjects)[number] | (typeof t
           <header class="project-group__heading" data-scroll-reveal data-reveal-style="sweep">
             <div class="project-group__label">
               <div>
-                <h3 id={`project-group-${group.id}`}>{group.title}</h3>
+                <GroupHeading id={`project-group-${group.id}`}>{group.title}</GroupHeading>
                 <p>{group.description}</p>
               </div>
             </div>
@@ -187,26 +38,23 @@ const encodeProject = (project: (typeof residentialProjects)[number] | (typeof t
 
           <div class="project-rail-shell">
           <div class="project-rail" data-project-rail tabindex="0" aria-label={`Proyectos: ${group.title}`}>
-            {group.projects.map((project) => (
-              <button
-                class="project-card"
-                type="button"
-                data-project-card
+            {group.projects.map((project, projectIndex) => (
+              <article
+                class:list={['project-card', { 'project-card--design': project.kind === 'diseno' }]}
                 data-scroll-reveal
                 data-reveal-style="pop"
-                data-project={encodeProject(project)}
-                aria-label={`Ver detalles de ${project.title}`}
               >
-                <span class="project-card__image-wrap">
-                  <img src={project.cover} alt="" loading="lazy" decoding="async" />
+                <a class="project-card__image-wrap" href={projectPath(project)}>
+                  <ResponsiveImage src={project.cover} alt="" widths={[360, 640, 960]} sizes="(max-width: 760px) 84vw, 29vw" priority={!showIntro && group.id === 'residencial' && projectIndex === 0} />
                   <span class="project-card__shade"></span>
                   {project.status && <span class:list={['project-card__status', { 'is-active': project.status === 'En ejecución' }]}>{project.status}</span>}
                   <span class="project-card__copy">
                     <strong>{project.title}</strong>
                     <span class="project-card__more">Ver proyecto <Icon name="arrowRight" /></span>
                   </span>
-                </span>
-              </button>
+                </a>
+                <button class="project-card__preview" type="button" data-project-card data-project={encodeProject(project)} aria-label={`Vista rápida de ${project.title}`}>Vista rápida</button>
+              </article>
             ))}
           </div>
           </div>
@@ -244,7 +92,7 @@ const encodeProject = (project: (typeof residentialProjects)[number] | (typeof t
 
         <div class="project-modal__footer">
           <span data-project-counter>01 / 11</span>
-          <a href="/#contacto">Hablemos de tu proyecto <Icon name="arrowUpRight" /></a>
+          <a href="/proyectos" data-project-permalink>Ver ficha completa <Icon name="arrowUpRight" /></a>
         </div>
       </section>
 
@@ -323,7 +171,7 @@ const encodeProject = (project: (typeof residentialProjects)[number] | (typeof t
     gap: 14px;
   }
 
-  .project-group__heading h3 {
+  .project-group__heading :is(h2, h3) {
     margin: 0;
     color: var(--brand-navy);
     font: 700 clamp(19px, 2vw, 26px) / 1.12 var(--font-heading);
@@ -419,6 +267,12 @@ const encodeProject = (project: (typeof residentialProjects)[number] | (typeof t
     object-fit: cover;
     transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1), filter 400ms ease;
   }
+  .project-card--design .project-card__image-wrap > img { object-fit: contain; background: var(--bg-subtle); }
+  .project-card__preview { position: absolute; top: 12px; left: 12px; min-height: 44px; padding: 8px 12px; border: 1px solid #ffffff60; border-radius: 999px; background: #14213bea; color: var(--bg); font: 400 var(--text-small) var(--font-body); cursor: pointer; transition: transform .25s, background .25s; }
+  .project-card__preview:hover { background: var(--accent-text); transform: translateY(-2px); }
+  .project-card__preview:active { transform: scale(.98); }
+  .project-card a:focus-visible, .project-card__preview:focus-visible { outline: 3px solid var(--accent-on-dark); outline-offset: -4px; }
+  .project-card:focus-within .project-card__more { max-height: 32px; margin-top: 10px; opacity: 1; transform: none; }
 
   .project-card__shade {
     z-index: -1;
@@ -864,7 +718,7 @@ const encodeProject = (project: (typeof residentialProjects)[number] | (typeof t
       align-items: center;
     }
 
-    .project-group__heading h3 {
+    .project-group__heading :is(h2, h3) {
       font-size: 17px;
     }
 
@@ -1058,6 +912,7 @@ const encodeProject = (project: (typeof residentialProjects)[number] | (typeof t
       const openProject = (trigger: HTMLButtonElement) => {
         if (closingProject || !modal.hidden) return;
         let project: {
+          slug: string;
           title: string;
           subtitle: string;
           system: string;
@@ -1073,11 +928,13 @@ const encodeProject = (project: (typeof residentialProjects)[number] | (typeof t
         if (!project.gallery.length) return;
 
         lastTrigger = trigger;
-        const groupTitle = trigger.closest('.project-group')?.querySelector('h3')?.textContent?.trim() ?? 'Proyectos';
+        const groupTitle = trigger.closest('.project-group')?.querySelector('h2, h3')?.textContent?.trim() ?? 'Proyectos';
         title.textContent = project.title;
         category.textContent = groupTitle;
         subtitle.textContent = project.subtitle;
         system.textContent = project.system;
+        system.closest('div')!.hidden = !project.system;
+        section.querySelector<HTMLAnchorElement>('[data-project-permalink]')!.href = `/proyectos/${project.slug}`;
         scope.textContent = project.scope;
         status.textContent = project.status;
         statusRow.hidden = !project.status;

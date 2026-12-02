@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
+import Icon from '../../components/Icon.astro';
+import { allProjects, projectPath } from '../../lib/projects';
+import type { Project } from '../../lib/projects';
+import { absoluteUrl, SITE_URL } from '../../lib/site';
+export function getStaticPaths() { return allProjects.map(project => ({ params: { slug: project.slug }, props: { project } })); }
+interface Props { project: Project }
+const { project } = Astro.props;
+const design = project.kind === 'diseno';
+const description = design
+  ? `${project.title}: proyecto exclusivo de diseño de ingeniería de INGENIUM. Consulta las imágenes de referencia y nuestro servicio de consultoría.`
+  : `${project.title}: ${project.subtitle}. Alcance de INGENIUM: ${project.scope.toLocaleLowerCase('es')}. ${project.status ? `Estado: ${project.status.toLocaleLowerCase('es')}.` : ''}`;
+---
+<Layout title={`${project.title} | Proyectos INGENIUM`} description={description} image={project.cover} structuredData={{ '@type': 'CreativeWork', name: project.title, description, url: absoluteUrl(projectPath(project)), image: project.gallery.map(absoluteUrl), creator: { '@id': `${SITE_URL}/#organization` }, genre: design ? 'Diseño de ingeniería' : project.scope }}>
+  <Header />
+  <main class="project-page">
+    <header class="project-page__heading"><a href="/proyectos">Proyectos <Icon name="arrowUpRight" /></a><h1>{project.title}</h1><p>{design ? 'Diseño de ingeniería · Sin ejecución de obra' : project.subtitle}</p></header>
+    <div class="project-page__body">
+      <ProjectGallery images={[project.cover, ...project.gallery.filter(src => src !== project.cover)]} title={project.title} contain={design} />
+      <section class="project-page__facts" aria-label="Información del proyecto">
+        <h2>{design ? 'Alcance de diseño' : 'Información del proyecto'}</h2>
+        <p>{description}</p>
+        {design && <p>Las imágenes corresponden a referencias de diseño. No se atribuye a INGENIUM la construcción de este proyecto.</p>}
+        <dl>
+          {project.system && <div><dt>Sistema</dt><dd>{project.system}</dd></div>}
+          <div><dt>Alcance</dt><dd>{project.scope}</dd></div>
+          {project.status && <div><dt>Estado</dt><dd>{project.status}</dd></div>}
+        </dl>
+        <nav aria-label="Enlaces relacionados"><a href={design ? '/consultoria' : '/construccion'}>{design ? 'Consultar servicios de diseño' : 'Consultar servicios de construcción'} <Icon name="arrowUpRight" /></a><a href="/contacto">Hablemos de tu proyecto <Icon name="arrowUpRight" /></a></nav>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+<style>
+  .project-page__heading { background: var(--brand-navy); color: var(--bg); padding: 132px max(24px,6vw) 40px; }
+  .project-page__heading > a { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-on-dark); font-size: var(--text-small); }
+  h1 { max-width: 25ch; font: 700 clamp(32px,4.5vw,60px)/1.1 var(--font-heading); letter-spacing: -.04em; margin: 20px 0 16px; color: inherit; text-wrap: balance; }
+  .project-page__heading p { margin: 0; }
+  .project-page__body { max-width: 1440px; margin-inline: auto; padding: 44px clamp(24px,6vw,96px) 56px; display: grid; grid-template-columns: minmax(0,1.55fr) minmax(260px,1fr); gap: 36px; align-items: start; }
+  h2 { margin: 0 0 16px; color: var(--brand-navy); font-size: 28px; line-height: 1.2; }
+  .project-page__facts p { color: var(--ink-secondary); font-size: 1rem; }
+  dl { margin: 24px 0; }
+  dl > div { border-top: 1px solid var(--line); padding-block: 12px; }
+  dt { color: var(--muted); font-size: var(--text-small); }
+  dd { margin: 4px 0 0; color: var(--brand-navy); }
+  nav { display: grid; gap: 12px; }
+  nav a { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
+  a:focus-visible { outline: 2px solid var(--accent-on-dark); outline-offset: 4px; }
+  @media (max-width: 767px) { .project-page__heading { padding: 112px 20px 32px; } .project-page__body { padding: 32px 20px 40px; grid-template-columns: minmax(0,1fr); gap: 28px; } }
+</style>

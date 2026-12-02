@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+interface Props { images: string[]; title: string; compact?: boolean; contain?: boolean }
+const { images, title, compact = false, contain = false } = Astro.props;
+---
+<project-gallery class:list={['image-gallery', { 'image-gallery--compact': compact, 'image-gallery--contain': contain }]} data-images={JSON.stringify(images)} data-title={title}>
+  <div class="image-gallery__frame">
+    <img class="image-gallery__main" data-gallery-main src={images[0]} alt={`${title}, vista 1`} loading={compact ? 'lazy' : 'eager'} decoding="async" />
+    <img class="image-gallery__incoming" data-gallery-incoming alt="" aria-hidden="true" hidden />
+    {compact && images.length > 1 && <button class="image-gallery__swap" data-gallery-next type="button" aria-label={`Cambiar vista de ${title}`}>
+      <img src={images[1]} alt="Vista alternativa" loading="lazy" decoding="async" /><span><Icon name="arrowRight" /></span>
+    </button>}
+  </div>
+  {!compact && images.length > 1 && <div class="image-gallery__thumbnails" aria-label={`Seleccionar imagen de ${title}`}>
+    {images.map((src, index) => <a href={src} data-gallery-index={index} aria-label={`Ver imagen ${index + 1} de ${title}`} aria-current={index === 0 ? 'true' : undefined}>
+      <img src={src} alt="" loading="lazy" decoding="async" width="80" height="60" />
+    </a>)}
+  </div>}
+  <p class="image-gallery__status" data-gallery-status role="status" aria-live="polite">{!compact && `${images.length} ${images.length === 1 ? 'imagen' : 'imágenes'}`}</p>
+</project-gallery>
+<script>
+  class ProjectGallery extends HTMLElement {
+    private cleanup?: () => void;
+    connectedCallback() {
+      this.cleanup?.();
+      const controller = new AbortController();
+      const { signal } = controller;
+      const images = JSON.parse(this.dataset.images || '[]') as string[];
+      const main = this.querySelector<HTMLImageElement>('[data-gallery-main]')!;
+      const incoming = this.querySelector<HTMLImageElement>('[data-gallery-incoming]')!;
+      const next = this.querySelector<HTMLButtonElement>('[data-gallery-next]');
+      const status = this.querySelector<HTMLElement>('[data-gallery-status]')!;
+      let current = 0;
+      let busy = false;
+      let animation: Animation | undefined;
+      const select = async (index: number) => {
+        if (busy || current === index || !images[index]) return;
+        busy = true;
+        this.setAttribute('aria-busy', 'true');
+        if (next) next.disabled = true;
+        try {
+          const preload = new Image();
+          preload.src = images[index];
+          await preload.decode();
+          if (signal.aborted) return;
+          incoming.src = images[index];
+          await incoming.decode();
+          if (signal.aborted) return;
+          incoming.hidden = false;
+          animation = incoming.animate([{ opacity: 0, transform: 'scale(1.025)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 650, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'both' });
+          await animation.finished;
+          if (signal.aborted) return;
+          const previous = current;
+          main.src = images[index];
+          main.alt = `${this.dataset.title}, vista ${index + 1}`;
+          await main.decode();
+          if (signal.aborted) return;
+          current = index;
+          incoming.hidden = true;
+          animation.cancel();
+          if (next) next.querySelector<HTMLImageElement>('img')!.src = images[previous];
+          this.querySelectorAll<HTMLAnchorElement>('[data-gallery-index]').forEach(link => {
+            if (Number(link.dataset.galleryIndex) === index) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+          });
+          status.textContent = `Vista ${index + 1} de ${images.length}`;
+        } catch {
+          if (!signal.aborted) { incoming.hidden = true; status.textContent = 'No se pudo cargar la imagen. Puedes intentarlo de nuevo.'; }
+        } finally {
+          if (!signal.aborted) { busy = false; this.removeAttribute('aria-busy'); if (next) next.disabled = false; }
+        }
+      };
+      next?.addEventListener('click', () => void select((current + 1) % images.length), { signal });
+      this.querySelectorAll<HTMLAnchorElement>('[data-gallery-index]').forEach(link => link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault(); void select(Number(link.dataset.galleryIndex));
+      }, { signal }));
+      this.cleanup = () => { controller.abort(); animation?.cancel(); };
+    }
+    disconnectedCallback() { this.cleanup?.(); }
+  }
+  if (!customElements.get('project-gallery')) customElements.define('project-gallery', ProjectGallery);
+</script>
+<style>
+  .image-gallery { display: block; min-width: 0; }
+  .image-gallery__frame { position: relative; overflow: hidden; height: clamp(280px,42vw,440px); background: var(--bg-subtle); }
+  .image-gallery__main, .image-gallery__incoming { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .image-gallery__incoming { position: absolute; inset: 0; }
+  .image-gallery--contain .image-gallery__main, .image-gallery--contain .image-gallery__incoming { object-fit: contain; }
+  .image-gallery--compact .image-gallery__frame { height: auto; aspect-ratio: 16 / 10; }
+  .image-gallery__swap { position: absolute; right: 14px; bottom: 14px; width: clamp(90px,12vw,150px); aspect-ratio: 4 / 3; padding: 3px; border: 1px solid var(--line); background: var(--panel-card); cursor: pointer; box-shadow: 0 8px 20px #1a2b5126; transition: transform .3s; }
+  .image-gallery__swap img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .image-gallery__swap > span { position: absolute; right: 4px; bottom: 4px; display: grid; place-items: center; width: 28px; height: 28px; color: var(--bg); background: var(--brand-navy); }
+  .image-gallery__swap:hover { transform: translateY(-3px); }
+  .image-gallery__swap:active { transform: scale(.98); }
+  .image-gallery__swap:disabled { cursor: progress; }
+  .image-gallery__thumbnails { display: flex; gap: 6px; overflow-x: auto; padding: 12px 2px; scrollbar-width: thin; }
+  .image-gallery__thumbnails a { display: block; flex: 0 0 80px; opacity: .65; transition: opacity .3s, transform .3s; }
+  .image-gallery__thumbnails a:hover, .image-gallery__thumbnails a[aria-current] { opacity: 1; transform: translateY(-2px); }
+  .image-gallery__thumbnails a[aria-current] { outline: 2px solid var(--accent-text); }
+  .image-gallery__thumbnails img { display: block; width: 80px; height: 60px; object-fit: cover; }
+  .image-gallery__swap:focus-visible, .image-gallery__thumbnails a:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+  .image-gallery__status { margin: 0; font-size: var(--text-small); color: var(--muted); }
+  .image-gallery--compact .image-gallery__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 767px) { .image-gallery__frame { height: 300px; } }
+</style>

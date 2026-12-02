@@ -1,7 +1,6 @@
 ---
 import Icon from './Icon.astro';
 import { PROJECTS_EMAIL, MANAGEMENT_EMAIL } from '../lib/contact';
-const homePrefix = Astro.url.pathname === '/' ? '' : '/';
 // Verified in Google Maps against the business name, office address and phone 324 4934941.
 // Searching the street alone incorrectly resolves Calle 13 instead of Calle 13 Norte.
 const mapUrl = 'https://www.google.com/maps/search/Ingenium+I%26D+Armenia+Quindio/';
@@ -10,11 +9,13 @@ const mapUrl = 'https://www.google.com/maps/search/Ingenium+I%26D+Armenia+Quindi
 <footer class="footer" data-header-theme="dark">
   <div class="footer-main" data-reveal-children data-reveal-style="rise">
     <div class="footer-brand">
-      <a class="footer-brand-link" href={`${homePrefix}#inicio`} aria-label="INGENIUM — Inicio">
+      <a class="footer-brand-link" href="/" aria-label="INGENIUM — Inicio">
         <img
-          src="/assets/logos/021026 INGENIUM - LOGO_2026-02.webp"
+          src="/assets/logos/ingenium-header-white.webp"
           alt="INGENIUM — Ingeniería & Diseño"
           class="footer-brand-img"
+          width="576"
+          height="130"
         />
       </a>
       <p>Ingeniería que escucha.<br />Diseño que resuelve.</p>
@@ -55,10 +56,10 @@ const mapUrl = 'https://www.google.com/maps/search/Ingenium+I%26D+Armenia+Quindi
     <nav class="footer-nav" aria-label="Enlaces rápidos">
       <h2>Explora</h2>
       <a href="/nosotros">Nosotros</a>
-      <a href={`${homePrefix}#servicios`}>Servicios</a>
-      <a href={`${homePrefix}#proyectos`}>Proyectos</a>
-      <a href={`${homePrefix}#equipo`}>Equipo</a>
-      <a href={`${homePrefix}#contacto`}>Contacto</a>
+      <a href="/servicios">Servicios</a>
+      <a href="/proyectos">Proyectos</a>
+      <a href="/equipo">Equipo</a>
+      <a href="/contacto">Contacto</a>
     </nav>
   </div>
 
@@ -66,12 +67,13 @@ const mapUrl = 'https://www.google.com/maps/search/Ingenium+I%26D+Armenia+Quindi
     <a href="/politica-de-datos">Tratamiento de datos personales</a>
     <a href="/politica-de-cookies">Política de cookies</a>
     <a href="/politica-de-cookies#control" data-privacy-open>Preferencias de cookies</a>
+    <a href="/mapa-del-sitio">Mapa del sitio</a>
   </nav>
   <div class="footer-bottom">
     <span>© {new Date().getFullYear()} INGENIUM Ingeniería & Diseño SAS</span>
     <div>
-      <a href={`${homePrefix}#inicio`}>Volver arriba <Icon name="arrowUp" /></a>
-      <a href={`${homePrefix}#contacto`}>Conversemos sobre tu proyecto <Icon name="arrowUpRight" /></a>
+      <a href="/">Inicio <Icon name="arrowUp" /></a>
+      <a href="/contacto">Conversemos sobre tu proyecto <Icon name="arrowUpRight" /></a>
     </div>
   </div>
 </footer>
