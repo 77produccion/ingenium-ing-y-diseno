@@ -1,0 +1,126 @@
+---
+import Layout from './Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { PRIVACY_DATE, PRIVACY_VERSION } from '../lib/privacy';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  sections: { id: string; title: string }[];
+}
+const { title, description, heading, sections } = Astro.props;
+---
+<Layout title={`${title} | INGENIUM`} description={description}>
+  <Header />
+  <main id="inicio" class="legal-page">
+    <header class="legal-hero">
+      <div class="legal-shell">
+        <a class="legal-back" href="/">INGENIUM <span>/</span> Privacidad</a>
+        <h1>{heading}</h1>
+        <p>{description}</p>
+      </div>
+    </header>
+    <div class="legal-shell legal-body">
+      <aside class="legal-sidebar">
+        <nav class="legal-documents" aria-label="Documentos de privacidad">
+          <a href="/politica-de-datos" aria-current={Astro.url.pathname.replace(/\/$/, '') === '/politica-de-datos' ? 'page' : undefined}>Datos personales <Icon name="arrowUpRight" /></a>
+          <a href="/politica-de-cookies" aria-current={Astro.url.pathname.replace(/\/$/, '') === '/politica-de-cookies' ? 'page' : undefined}>Cookies y almacenamiento <Icon name="arrowUpRight" /></a>
+        </nav>
+        <nav class="legal-index" aria-label="En esta página">
+          <strong>En esta página</strong>
+          <ol>{sections.map(section => <li><a href={`#${section.id}`}>{section.title}</a></li>)}</ol>
+        </nav>
+        <p class="legal-version">Última actualización<br /><time datetime={PRIVACY_VERSION}>{PRIVACY_DATE}</time></p>
+      </aside>
+      <article class="legal-content" aria-label={title}>
+        <slot />
+        <div class="legal-help">
+          <h2>Hablemos de tus datos.</h2>
+          <p>Para consultas, reclamos o solicitudes sobre tu información personal:</p>
+          <a href="mailto:hola@ingenium.com.co?subject=Protecci%C3%B3n%20de%20datos%20personales">hola@ingenium.com.co <Icon name="arrowUpRight" /></a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.legal-index a'));
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (!visible) return;
+    links.forEach(link => {
+      if (link.hash === `#${visible.target.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-112px 0px -45% 0px', threshold: 0 });
+  document.querySelectorAll('.legal-content section[id]').forEach(section => observer.observe(section));
+  const cleanup = () => observer.disconnect();
+  document.addEventListener('astro:before-swap', cleanup, { once: true });
+  import.meta.hot?.dispose(cleanup);
+</script>
+<style>
+  .legal-hero { background: var(--brand-navy); color: var(--bg); padding: 148px 0 56px; }
+  .legal-shell { width: min(1120px, calc(100% - 80px)); margin-inline: auto; }
+  .legal-back { display: inline-flex; align-items: center; gap: 14px; font-size: var(--text-small); }
+  .legal-back span { color: var(--accent-on-dark); }
+  h1 { max-width: 900px; margin: 26px 0 20px; color: inherit; font-size: clamp(36px, 4.5vw, 60px); line-height: 1.1; letter-spacing: -.04em; text-wrap: balance; }
+  .legal-hero p { max-width: 62ch; margin: 0; color: #d9dfeb; }
+  .legal-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; gap: 64px; padding-block: 56px 64px; }
+  .legal-sidebar { position: sticky; top: 112px; max-height: calc(100dvh - 132px); overflow-y: auto; padding-right: 4px; font-size: var(--text-small); }
+  .legal-documents { display: grid; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .legal-documents a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; color: var(--brand-navy); transition: background .25s, transform .25s; }
+  .legal-documents a[aria-current="page"] { background: var(--bg-subtle); box-shadow: inset 3px 0 var(--accent); font-weight: 700; }
+  .legal-documents a:hover { background: var(--bg-subtle); transform: translateX(3px); }
+  .legal-documents :global(.icon) { width: 18px; height: 18px; }
+  .legal-index { padding-top: 24px; }
+  .legal-index strong { color: var(--brand-navy); }
+  .legal-index ol { margin: 12px 0 0; padding-left: 22px; color: var(--muted); }
+  .legal-index li { padding-left: 4px; }
+  .legal-index a { display: block; padding: 5px 0; transition: color .25s, transform .25s; }
+  .legal-index a:hover, .legal-index a[aria-current] { color: var(--accent-text); transform: translateX(3px); }
+  .legal-version { margin: 28px 0 0; color: var(--muted); line-height: 1.7; }
+  .legal-content { min-width: 0; font-size: 1rem; line-height: 1.8; color: var(--ink-secondary); overflow-wrap: anywhere; }
+  .legal-content :global(section) { padding-block: 0 32px; margin-bottom: 32px; border-bottom: 1px solid var(--line); scroll-margin-top: 112px; }
+  .legal-content :global(h2) { margin: 0 0 18px; font-size: clamp(24px, 2.5vw, 30px); line-height: 1.2; letter-spacing: -.025em; color: var(--brand-navy); }
+  .legal-content :global(h3) { font-size: 19px; color: var(--brand-navy); margin: 24px 0 12px; }
+  .legal-content :global(p) { margin: 0 0 16px; }
+  .legal-content :global(ul) { padding-left: 22px; margin-block: 16px; }
+  .legal-content :global(li + li) { margin-top: 8px; }
+  .legal-content :global(a:not(.privacy-button)) { color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
+  .legal-content :global(.legal-callout) { padding: 24px; margin-block: 24px; background: var(--bg-subtle); border-left: 3px solid var(--accent); }
+  .legal-content :global(.legal-callout p:last-child) { margin-bottom: 0; }
+  .legal-content :global(dl) { margin: 20px 0; }
+  .legal-content :global(dt) { font-weight: 700; color: var(--brand-navy); margin-top: 16px; }
+  .legal-content :global(dd) { margin-left: 0; }
+  .legal-content :global(code) { font-size: .875em; word-break: break-all; }
+  .legal-help { padding: 28px; background: var(--bg-subtle); }
+  .legal-help h2 { font-size: 28px; margin: 0 0 12px; color: var(--brand-navy); }
+  .legal-help p { margin: 0 0 16px; }
+  .legal-help a { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--accent-text); }
+  .legal-page a:focus-visible, .legal-page :global(button:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+  .legal-back:focus-visible { outline-color: var(--accent-on-dark); }
+  @media (max-width: 767px) {
+    .legal-shell { width: calc(100% - 40px); }
+    .legal-hero { padding: 120px 0 36px; }
+    h1 { font-size: clamp(32px, 8vw, 44px); margin-top: 22px; }
+    .legal-body { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 32px 40px; }
+    .legal-sidebar { position: static; max-height: none; overflow: visible; padding-right: 0; }
+    .legal-index ol { columns: 2; column-gap: 28px; }
+    .legal-index li { break-inside: avoid; }
+    .legal-index a { min-height: 44px; }
+    .legal-content :global(section) { margin-bottom: 24px; padding-bottom: 24px; scroll-margin-top: 96px; }
+    .legal-help, .legal-content :global(.legal-callout) { padding: 20px; }
+  }
+  @media (max-width: 380px) { .legal-index ol { columns: 1; } }
+  @media print {
+    .legal-sidebar, .legal-back { display: none; }
+    .legal-shell { width: 100%; }
+    .legal-hero { padding: 24px 0; background: none; color: var(--ink); }
+    .legal-hero p { color: inherit; }
+    .legal-body { display: block; padding: 0; }
+  }
+</style>

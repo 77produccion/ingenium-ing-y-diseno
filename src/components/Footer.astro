@@ -61,6 +61,11 @@ const mapUrl = 'https://www.google.com/maps/search/Ingenium+I%26D+Armenia+Quindi
     </nav>
   </div>
 
+  <nav class="footer-legal" aria-label="Privacidad y datos personales">
+    <a href="/politica-de-datos">Tratamiento de datos personales</a>
+    <a href="/politica-de-cookies">Política de cookies</a>
+    <a href="/politica-de-cookies#control" data-privacy-open>Preferencias de cookies</a>
+  </nav>
   <div class="footer-bottom">
     <span>© {new Date().getFullYear()} INGENIUM Ingeniería & Diseño SAS</span>
     <div>
@@ -69,3 +74,9 @@ const mapUrl = 'https://www.google.com/maps/search/Ingenium+I%26D+Armenia+Quindi
     </div>
   </div>
 </footer>
+<style>
+  .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-block: 16px; border-top: 1px solid var(--line-dark); font-size: var(--text-small); color: var(--bg); }
+  .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; transition: color .25s; }
+  .footer-legal a:hover { color: var(--accent-on-dark); }
+  @media (max-width: 767px) { .footer-legal { flex-direction: column; align-items: flex-start; gap: 0; } }
+</style>

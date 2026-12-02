@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { CONTACT_AUTHORIZATION, PRIVACY_VERSION } from '../lib/privacy';
 ---
 <section class="contact-panel" id="contacto" data-header-theme="light" aria-labelledby="contact-title">
   <div class="contact-side" data-scroll-reveal>
@@ -26,6 +27,9 @@ import Icon from './Icon.astro';
   <form class="contact-form" data-scroll-reveal data-reveal-style="pop" action="https://formsubmit.co/hola@ingenium.com.co" method="POST">
     <input type="hidden" name="_subject" value="Nuevo proyecto — INGENIUM" />
     <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="version_politica_datos" value={PRIVACY_VERSION} />
+    <input type="hidden" name="texto_autorizacion_datos" value={CONTACT_AUTHORIZATION} />
+    <input type="hidden" name="fecha_autorizacion_datos" data-authorization-date disabled />
     <div class="contact-form__fields">
       <div class="contact-field">
         <label for="contact-name">Nombre</label>
@@ -48,9 +52,31 @@ import Icon from './Icon.astro';
         <textarea id="contact-project" name="proyecto" rows="4" required></textarea>
       </div>
     </div>
+    <div class="contact-consent">
+      <input id="contact-privacy" type="checkbox" name="autorizacion_datos" value="Autorización expresa otorgada" required aria-describedby="contact-privacy-help" />
+      <div>
+        <label for="contact-privacy">Autorizo el tratamiento de mis datos para responder mi solicitud, contactarme y gestionar la propuesta o el proyecto consultado, según la <a href="/politica-de-datos#autorizacion">Política de tratamiento y autorización de datos personales</a>.</label>
+        <p id="contact-privacy-help">Puedes consultar, actualizar o rectificar tus datos y solicitar su supresión o revocar la autorización, cuando proceda, en <a href="mailto:hola@ingenium.com.co">hola@ingenium.com.co</a>. No incluye publicidad ajena a tu solicitud.</p>
+      </div>
+    </div>
     <div class="contact-form__actions">
       <p>Usaremos tus datos únicamente para responder a tu consulta sobre el proyecto.</p>
       <button class="contact-submit" type="submit">Enviar información <Icon name="arrowUpRight" /></button>
     </div>
   </form>
 </section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  form?.addEventListener('submit', () => {
+    const date = form.querySelector<HTMLInputElement>('[data-authorization-date]');
+    if (date) { date.value = new Date().toISOString(); date.disabled = false; }
+  });
+</script>
+<style>
+  .contact-consent { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; gap: 12px; margin-top: 24px; font-size: var(--text-small); line-height: 1.65; color: var(--ink-secondary); }
+  .contact-consent input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--brand-navy); cursor: pointer; }
+  .contact-consent label { cursor: pointer; }
+  .contact-consent a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .contact-consent p { margin: 10px 0 0; }
+  .contact-consent input:focus-visible, .contact-consent a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+</style>

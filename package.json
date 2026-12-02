@@ -15,6 +15,7 @@
     "prepare:consultoria-hero": "node scripts/prepare-consultoria-preview.mjs --hero",
     "prepare:consultoria-hero-mobile": "node scripts/prepare-consultoria-preview.mjs --hero-mobile",
     "verify:hero-videos": "node scripts/verify-hero-videos.mjs",
+    "verify:privacy": "node scripts/verify-privacy.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

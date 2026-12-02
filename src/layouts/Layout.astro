@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import ScrollReveals from '../components/ScrollReveals.astro';
 import FloatingSocials from '../components/FloatingSocials.astro';
+import PrivacyNotice from '../components/PrivacyNotice.astro';
 
 interface Props {
   title?: string;
@@ -35,6 +36,7 @@ const {
   <body>
     <slot />
     <FloatingSocials />
+    <PrivacyNotice />
     <ScrollReveals />
   </body>
 </html>

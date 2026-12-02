@@ -1,0 +1,53 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { PRIVACY_DATE, PRIVACY_VERSION } from '../lib/privacy';
+const sections = [
+  { id: 'tecnologias', title: 'Qué son estas tecnologías' },
+  { id: 'uso-actual', title: 'Qué usa este sitio' },
+  { id: 'inventario', title: 'Almacenamiento local' },
+  { id: 'externos', title: 'Servicios externos' },
+  { id: 'control', title: 'Cómo gestionarlo' },
+  { id: 'cambios', title: 'Cambios y contacto' },
+];
+---
+<LegalLayout title="Política de cookies y almacenamiento local" heading="Tu navegación, sin rastreo publicitario." description="Te explicamos qué guarda este sitio en tu navegador y cómo puedes gestionarlo." sections={sections}>
+  <section id="tecnologias">
+    <h2 data-scroll-reveal>01. Cookies y tecnologías similares</h2>
+    <p>Las cookies son pequeños archivos que un sitio guarda en el navegador y que pueden enviarse al servidor en visitas posteriores. El almacenamiento local, o <code>localStorage</code>, guarda información en tu navegador sin enviarla automáticamente con cada petición.</p>
+    <p>Su uso puede ser técnico, de preferencias, analítico o publicitario. Informar de su existencia no significa que todas estas categorías estén presentes en este sitio.</p>
+  </section>
+  <section id="uso-actual">
+    <h2 data-scroll-reveal>02. Lo que usamos hoy</h2>
+    <div class="legal-callout"><p><strong>Sin analítica ni publicidad instaladas.</strong> El código de este sitio no instala cookies propias, píxeles publicitarios ni herramientas de seguimiento analítico. Solo guarda localmente que has cerrado el aviso informativo de privacidad.</p></div>
+    <p>No hay categorías opcionales que activar o rechazar en la versión actual. El botón «Entendido» cierra el aviso y recuerda esa acción; no autoriza publicidad ni sustituye la autorización de datos personales del formulario.</p>
+  </section>
+  <section id="inventario">
+    <h2 data-scroll-reveal>03. Qué se guarda en tu navegador</h2>
+    <dl>
+      <dt>Nombre</dt><dd><code>ingenium:privacy-notice</code></dd>
+      <dt>Tecnología y responsable</dt><dd>Almacenamiento local de este sitio, gestionado por INGENIUM Ingeniería &amp; Diseño SAS.</dd>
+      <dt>Finalidad</dt><dd>Recordar que cerraste el aviso para no mostrarlo en cada página.</dd>
+      <dt>Contenido</dt><dd>Versión del aviso y fecha de caducidad. No incluye los datos del formulario ni un identificador publicitario.</dd>
+      <dt>Duración</dt><dd>Hasta 180 días. Al volver al sitio, el registro caducado se elimina y el aviso aparece de nuevo. También se renovará si cambia la versión del aviso. El navegador puede conservar físicamente el registro hasta esa visita o hasta que borres los datos del sitio.</dd>
+      <dt>Destinatarios</dt><dd>Este registro no se envía a INGENIUM ni a terceros.</dd>
+    </dl>
+    <p>Si el almacenamiento está bloqueado, puedes seguir navegando y usar el formulario; simplemente podrías ver el aviso de nuevo al cambiar de página.</p>
+  </section>
+  <section id="externos">
+    <h2 data-scroll-reveal>04. Cuando sales del sitio</h2>
+    <p>WhatsApp, Google Maps y las redes sociales se abren mediante enlaces, no mediante contenido incrustado. Solo al acceder a esos servicios podrán aplicarse sus propias cookies y políticas.</p>
+    <p>El formulario se envía a FormSubmit, un proveedor externo que puede aplicar sus propios mecanismos de seguridad, verificación y almacenamiento al recibir el envío. El aviso de este sitio no gestiona las tecnologías de dominios externos. Consulta la <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">política de privacidad de FormSubmit</a>.</p>
+    <p>Los registros técnicos del alojamiento, como las peticiones y las direcciones IP, no son cookies y se describen en la <a href="/politica-de-datos#datos">Política de tratamiento de datos personales</a>.</p>
+  </section>
+  <section id="control">
+    <h2 data-scroll-reveal>05. Tú decides qué conservar</h2>
+    <p>Puedes volver a abrir el aviso desde «Preferencias de cookies» en el pie de cualquier página. Para borrar el registro, utiliza la opción de eliminar datos del sitio en la configuración de privacidad de tu navegador. Cerrar el aviso de nuevo volverá a guardarlo si el almacenamiento está disponible.</p>
+    <p>También puedes bloquear cookies y almacenamiento local desde el navegador. El bloqueo puede afectar servicios externos que decidas visitar, pero el contenido informativo de INGENIUM seguirá disponible.</p>
+    <p>Consulta las instrucciones de <a href="https://support.google.com/chrome/answer/2392709?hl=es" target="_blank" rel="noopener noreferrer">Chrome</a>, <a href="https://support.mozilla.org/es/kb/Borrar%20cookies" target="_blank" rel="noopener noreferrer">Firefox</a> o <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari</a> para gestionar los datos del sitio.</p>
+  </section>
+  <section id="cambios">
+    <h2 data-scroll-reveal>06. Cambios y contacto</h2>
+    <p>Versión vigente desde el <time datetime={PRIVACY_VERSION}>{PRIVACY_DATE}</time>. Si incorporamos analítica, publicidad u otras tecnologías opcionales, deberemos actualizar esta política y habilitar los controles y la autorización previa que correspondan antes de activarlas.</p>
+    <p>El responsable y los canales para ejercer tus derechos están disponibles en la <a href="/politica-de-datos#responsable">Política de tratamiento de datos personales</a>.</p>
+  </section>
+</LegalLayout>
