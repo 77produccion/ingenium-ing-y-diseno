@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { CONTACT_AUTHORIZATION, PRIVACY_VERSION } from '../lib/privacy';
+import { PROJECTS_EMAIL, MANAGEMENT_EMAIL, PRIVACY_EMAIL } from '../lib/contact';
 ---
 <section class="contact-panel" id="contacto" data-header-theme="light" aria-labelledby="contact-title">
   <div class="contact-side" data-scroll-reveal>
@@ -24,9 +25,10 @@ import { CONTACT_AUTHORIZATION, PRIVACY_VERSION } from '../lib/privacy';
     </a>
   </div>
 
-  <form class="contact-form" data-scroll-reveal data-reveal-style="pop" action="https://formsubmit.co/hola@ingenium.com.co" method="POST">
+  <form class="contact-form" data-scroll-reveal data-reveal-style="pop" action={`https://formsubmit.co/${PROJECTS_EMAIL}`} method="POST">
     <input type="hidden" name="_subject" value="Nuevo proyecto — INGENIUM" />
     <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="_cc" value={MANAGEMENT_EMAIL} />
     <input type="hidden" name="version_politica_datos" value={PRIVACY_VERSION} />
     <input type="hidden" name="texto_autorizacion_datos" value={CONTACT_AUTHORIZATION} />
     <input type="hidden" name="fecha_autorizacion_datos" data-authorization-date disabled />
@@ -56,7 +58,7 @@ import { CONTACT_AUTHORIZATION, PRIVACY_VERSION } from '../lib/privacy';
       <input id="contact-privacy" type="checkbox" name="autorizacion_datos" value="Autorización expresa otorgada" required aria-describedby="contact-privacy-help" />
       <div>
         <label for="contact-privacy">Autorizo el tratamiento de mis datos para responder mi solicitud, contactarme y gestionar la propuesta o el proyecto consultado, según la <a href="/politica-de-datos#autorizacion">Política de tratamiento y autorización de datos personales</a>.</label>
-        <p id="contact-privacy-help">Puedes consultar, actualizar o rectificar tus datos y solicitar su supresión o revocar la autorización, cuando proceda, en <a href="mailto:hola@ingenium.com.co">hola@ingenium.com.co</a>. No incluye publicidad ajena a tu solicitud.</p>
+        <p id="contact-privacy-help">Puedes consultar, actualizar o rectificar tus datos y solicitar su supresión o revocar la autorización, cuando proceda, en <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>. No incluye publicidad ajena a tu solicitud.</p>
       </div>
     </div>
     <div class="contact-form__actions">

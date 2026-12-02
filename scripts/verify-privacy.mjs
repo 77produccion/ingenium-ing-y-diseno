@@ -20,6 +20,9 @@ const routes = [
 
 for (const route of routes) {
   const html = await built(route);
+  assert.doesNotMatch(html, /hola@ingenium\.com\.co/i, `${route}: obsolete contact address.`);
+  assert.match(html, /href="mailto:proyectos@ingeniumingenieria\.com"/, `${route}: missing projects contact.`);
+  assert.match(html, /href="mailto:gerencia@ingeniumingenieria\.com"/, `${route}: missing management contact.`);
   assert.match(html, /href="\/politica-de-datos"/, `${route}: missing data policy link.`);
   assert.match(html, /href="\/politica-de-cookies"/, `${route}: missing cookie policy link.`);
   assert.match(html, /data-privacy-open/, `${route}: missing notice reopening control.`);
@@ -38,12 +41,17 @@ assert.doesNotMatch(checkbox, /\bchecked(?:\s|=|>)/, 'Authorization must never b
 assert.match(home, /<label\b[^>]*for="contact-privacy"/, 'Checkbox must have an explicit label.');
 assert.match(home, /href="\/politica-de-datos#autorizacion"/, 'Link to the full authorization is required.');
 assert.match(home, /name="texto_autorizacion_datos"/, 'Submitted evidence must contain the authorization text.');
+const authorization = home.match(/<input\b[^>]*name="texto_autorizacion_datos"[^>]*>/)?.[0];
+assert.ok(authorization?.includes('gerencia@ingeniumingenieria.com'), 'Authorization evidence must include the current privacy contact.');
 assert.ok(home.includes(`name="version_politica_datos" value="${version}"`), 'Submitted version must match the policy.');
 assert.match(home, /name="fecha_autorizacion_datos"/, 'Timestamp field must be available.');
-assert.match(home, /action="https:\/\/formsubmit.co\/hola@ingenium.com.co"/, 'Unexpected contact form receiver.');
+assert.match(home, /action="https:\/\/formsubmit.co\/proyectos@ingeniumingenieria\.com"/, 'Unexpected contact form receiver.');
+assert.match(home, /name="_cc" value="gerencia@ingeniumingenieria\.com"/, 'Management must receive a copy.');
+assert.match(home, /href="mailto:gerencia@ingeniumingenieria\.com"/, 'Data rights must use the management address.');
 
 for (const route of ['politica-de-datos/index.html', 'politica-de-cookies/index.html']) {
   const html = await built(route);
+  assert.match(html, /href="mailto:gerencia@ingeniumingenieria\.com\?subject=/, `${route}: missing privacy request channel.`);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids.length, new Set(ids).size, `${route}: duplicate IDs.`);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `${route}: expected exactly one h1.`);

@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import { PRIVACY_DATE, PRIVACY_VERSION } from '../lib/privacy';
+import { PRIVACY_EMAIL } from '../lib/contact';
 
 interface Props {
   title: string;
@@ -40,7 +41,7 @@ const { title, description, heading, sections } = Astro.props;
         <div class="legal-help">
           <h2>Hablemos de tus datos.</h2>
           <p>Para consultas, reclamos o solicitudes sobre tu información personal:</p>
-          <a href="mailto:hola@ingenium.com.co?subject=Protecci%C3%B3n%20de%20datos%20personales">hola@ingenium.com.co <Icon name="arrowUpRight" /></a>
+          <a href={`mailto:${PRIVACY_EMAIL}?subject=Protecci%C3%B3n%20de%20datos%20personales`}>{PRIVACY_EMAIL} <Icon name="arrowUpRight" /></a>
         </div>
       </article>
     </div>

@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { PROJECTS_EMAIL, MANAGEMENT_EMAIL } from '../lib/contact';
 const homePrefix = Astro.url.pathname === '/' ? '' : '/';
 // Verified in Google Maps against the business name, office address and phone 324 4934941.
 // Searching the street alone incorrectly resolves Calle 13 instead of Calle 13 Norte.
@@ -45,10 +46,10 @@ const mapUrl = 'https://www.google.com/maps/search/Ingenium+I%26D+Armenia+Quindi
         <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.7Z" /><path d="M9 8.1c.3-.4.6-.4.8-.1l1 1.6c.1.2.1.5-.1.7l-.5.6c.6 1.1 1.4 1.9 2.6 2.5l.6-.6c.2-.2.5-.3.7-.1l1.6.9c.3.2.3.6.1.9-.5.7-1.2 1-2 1-2.5-.2-5.7-3.2-5.9-5.8-.1-.7.3-1.3 1.1-1.6Z" /></svg>
         <span>Escríbenos por WhatsApp</span>
       </a>
-      <a class="footer-contact__link" href="mailto:hola@ingenium.com.co">
+      {[{ label: 'Proyectos', email: PROJECTS_EMAIL }, { label: 'Gerencia', email: MANAGEMENT_EMAIL }].map(({ label, email }) => <a class="footer-contact__link footer-contact__email" href={`mailto:${email}`}>
         <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="m4 7 8 6 8-6" /></svg>
-        <span>hola@ingenium.com.co</span>
-      </a>
+        <span><strong>{label}</strong>{email}</span>
+      </a>)}
     </div>
 
     <nav class="footer-nav" aria-label="Enlaces rápidos">
@@ -75,6 +76,9 @@ const mapUrl = 'https://www.google.com/maps/search/Ingenium+I%26D+Armenia+Quindi
   </div>
 </footer>
 <style>
+  .footer-contact__email { max-width: 100%; }
+  .footer-contact__email > span { min-width: 0; }
+  .footer-contact__email strong { display: block; color: var(--bg); font-size: var(--text-small); }
   .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-block: 16px; border-top: 1px solid var(--line-dark); font-size: var(--text-small); color: var(--bg); }
   .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; transition: color .25s; }
   .footer-legal a:hover { color: var(--accent-on-dark); }

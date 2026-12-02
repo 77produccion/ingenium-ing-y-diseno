@@ -2,6 +2,9 @@
 
 ## Implementación
 
+- Correos confirmados: `proyectos@ingeniumingenieria.com` para el formulario, con copia (`_cc`) a `gerencia@ingeniumingenieria.com`. Gerencia es el canal para solicitudes de protección de datos. Ambos aparecen en el pie de página y se centralizan en `src/lib/contact.ts`.
+- **Activación de FormSubmit pendiente de comprobar:** al cambiar el destinatario, el propietario de Proyectos debe confirmar la activación que FormSubmit envíe a ese buzón. Si el proveedor solicita verificar la copia, Gerencia también deberá hacerlo. La configuración del código no garantiza por sí sola la recepción. No se han enviado mensajes de prueba ni verificado acceso a los buzones.
+
 - `/politica-de-datos`: política, texto de autorización y procedimiento de derechos.
 - `/politica-de-cookies`: inventario real de tecnologías del sitio.
 - `src/lib/privacy.ts`: versión y texto de autorización compartidos. Actualizarlos conjuntamente con las políticas cuando cambien las finalidades.

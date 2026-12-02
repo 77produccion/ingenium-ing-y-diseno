@@ -1,6 +1,7 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { CONTACT_AUTHORIZATION, PRIVACY_DATE, PRIVACY_VERSION } from '../lib/privacy';
+import { PROJECTS_EMAIL, MANAGEMENT_EMAIL, PRIVACY_EMAIL } from '../lib/contact';
 const sections = [
   { id: 'responsable', title: 'Responsable y alcance' },
   { id: 'datos', title: 'Datos que tratamos' },
@@ -19,7 +20,7 @@ const sections = [
     <p>INGENIUM Ingeniería &amp; Diseño SAS es responsable del tratamiento de los datos personales que recibe a través de este sitio web y de sus canales de contacto para atender consultas, propuestas y proyectos.</p>
     <dl>
       <dt>Dirección de atención</dt><dd>Cl 13 N #11-13, Oficina 703, Armenia, Quindío, Colombia.</dd>
-      <dt>Correo para protección de datos</dt><dd><a href="mailto:hola@ingenium.com.co">hola@ingenium.com.co</a></dd>
+      <dt>Correo para protección de datos</dt><dd><a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a></dd>
       <dt>Teléfono</dt><dd><a href="tel:+573244934941">+57 324 493 4941</a></dd>
     </dl>
     <p>Esta política explica el tratamiento asociado a estos canales. Si una relación contractual requiere otras categorías de datos o finalidades, se informarán al titular y se solicitará la autorización correspondiente cuando sea necesaria.</p>
@@ -62,7 +63,7 @@ const sections = [
   </section>
   <section id="solicitudes">
     <h2 data-scroll-reveal>06. Consultas y reclamos</h2>
-    <p>Envía tu solicitud a <a href="mailto:hola@ingenium.com.co?subject=Protecci%C3%B3n%20de%20datos%20personales">hola@ingenium.com.co</a> con el asunto «Protección de datos personales». La atención se gestiona a través de este canal de INGENIUM.</p>
+    <p>Envía tu solicitud a <a href={`mailto:${PRIVACY_EMAIL}?subject=Protecci%C3%B3n%20de%20datos%20personales`}>{PRIVACY_EMAIL}</a> con el asunto «Protección de datos personales». La atención se gestiona a través de Gerencia de INGENIUM.</p>
     <p>Indica tu nombre, un medio para responder, el derecho que deseas ejercer y una descripción clara de la solicitud. Para reclamos, incluye los hechos y documentos que los soporten. Verificaremos tu identidad o representación de manera proporcional, sin pedir información innecesaria.</p>
     <h3>Consultas</h3>
     <p>Se atenderán en máximo diez (10) días hábiles contados desde su recepción. Si no es posible responder en ese plazo, se informarán los motivos y la nueva fecha, que no podrá superar cinco (5) días hábiles adicionales.</p>
@@ -72,7 +73,7 @@ const sections = [
   </section>
   <section id="terceros">
     <h2 data-scroll-reveal>07. Servicios de terceros</h2>
-    <p>El formulario se envía a través de <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a>, un servicio externo que recibe los campos y los remite al correo de INGENIUM. El envío implica que este proveedor procese la información y puede involucrar infraestructura ubicada fuera de Colombia. Consulta su política antes de enviar datos.</p>
+    <p>El formulario se envía a través de <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a>, un servicio externo que recibe los campos y los remite a {PROJECTS_EMAIL}, con copia a {MANAGEMENT_EMAIL}. El envío implica que este proveedor procese la información y puede involucrar infraestructura ubicada fuera de Colombia. Consulta su política antes de enviar datos.</p>
     <p>Los enlaces a WhatsApp, Google Maps, Facebook e Instagram te llevan a servicios externos. No se cargan mapas, publicaciones ni chats incrustados en este sitio; al abrir esos enlaces aplican las políticas del respectivo proveedor.</p>
     <p>El acceso de proveedores debe limitarse a lo necesario para prestar sus servicios, bajo deberes de confidencialidad y seguridad. Las transmisiones y transferencias nacionales o internacionales deberán cumplir los requisitos aplicables de la legislación colombiana. La aceptación del formulario no reemplaza esos requisitos.</p>
   </section>
