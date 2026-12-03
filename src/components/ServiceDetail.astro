@@ -21,15 +21,16 @@ interface Props {
   heroVideoCompact?: string;
   projects?: { title: string; slug: string; images?: string[]; imageAlt?: string }[];
   serviceColumns?: number;
+  heroAlignment?: 'center' | 'end';
 }
 
-const { title, category, description, image, imageCompact, imageAlt, services, projects = [], serviceColumns = 2, visualServices = false, heroVideo, heroVideoCompact } = Astro.props;
+const { title, category, description, image, imageCompact, imageAlt, services, projects = [], serviceColumns = 2, visualServices = false, heroVideo, heroVideoCompact, heroAlignment = 'end' } = Astro.props;
 ---
 
 <Layout title={`${title} en ingeniería | INGENIUM`} description={description} image={image} structuredData={{ '@type': 'Service', name: title, description, serviceType: services.map(service => service.title), url: absoluteUrl(Astro.url.pathname), provider: { '@id': `${SITE_URL}/#organization` } }}>
   <Header />
   <main class:list={['service-detail', { 'service-detail--visual': visualServices }]} data-header-theme="dark">
-    <section class="service-detail__hero">
+    <section class:list={['service-detail__hero', { 'service-detail__hero--centered': heroAlignment === 'center' }]}>
       {imageCompact ? <picture class="service-detail__poster">
         <source media="(max-width: 900px)" srcset={imageCompact} />
         <img src={image} alt={imageAlt} fetchpriority="high" />
@@ -84,6 +85,7 @@ const { title, category, description, image, imageCompact, imageAlt, services, p
     padding: clamp(150px, 18vh, 220px) clamp(28px, 9vw, 144px) clamp(64px, 8vw, 110px);
     isolation: isolate;
   }
+  .service-detail__hero--centered { align-items: center; padding-block: 112px; }
 
   .service-detail__hero > img,
   .service-detail__poster,
@@ -335,6 +337,7 @@ const { title, category, description, image, imageCompact, imageAlt, services, p
 
   @media (max-width: 767px) {
     .service-detail__hero { min-height: 70svh; padding: 132px 20px 44px; }
+    .service-detail__hero--centered { padding-block: 104px; }
     .service-detail__hero h1 { font-size: clamp(36px,11vw,64px); line-height: 1.05; }
     .service-detail__approach { padding: 36px 20px; }
     .service-detail__services, .service-detail__services[data-columns="4"] { grid-template-columns: 1fr; }

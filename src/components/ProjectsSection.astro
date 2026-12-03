@@ -222,7 +222,8 @@ const encodeProject = (project: Project) =>
     gap: clamp(12px, 1.5vw, 20px);
     overflow-x: auto;
     overscroll-behavior-inline: contain;
-    padding: 0 0 8px;
+    padding: 8px 4px 16px;
+    scroll-padding-inline: 4px;
     scrollbar-width: none;
     scroll-snap-type: x mandatory;
     cursor: grab;
@@ -250,6 +251,7 @@ const encodeProject = (project: Project) =>
     isolation: isolate;
     scroll-snap-align: start;
     text-align: left;
+    box-shadow: 0 4px 14px #1a2b511a, 0 0 0 1px #1a2b510a;
   }
 
   .project-card__image-wrap,
@@ -267,7 +269,7 @@ const encodeProject = (project: Project) =>
     object-fit: cover;
     transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1), filter 400ms ease;
   }
-  .project-card--design .project-card__image-wrap > img { object-fit: contain; background: var(--bg-subtle); }
+  .project-card--design .project-card__image-wrap > img { object-fit: cover; object-position: center; background: var(--bg-subtle); }
   .project-card__preview { position: absolute; top: 12px; left: 12px; min-height: 44px; padding: 8px 12px; border: 1px solid #ffffff60; border-radius: 999px; background: #14213bea; color: var(--bg); font: 400 var(--text-small) var(--font-body); cursor: pointer; transition: transform .25s, background .25s; }
   .project-card__preview:hover { background: var(--accent-text); transform: translateY(-2px); }
   .project-card__preview:active { transform: scale(.98); }

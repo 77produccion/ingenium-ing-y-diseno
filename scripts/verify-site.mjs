@@ -21,6 +21,7 @@ const sitemapFiles = (await readdir(root)).filter(file => /^sitemap-\d+\.xml$/.t
 const sitemap = (await Promise.all(sitemapFiles.map(file => readFile(resolve(root, file), 'utf8')))).join('');
 const titles = new Set();
 for (const [path, html] of pages) {
+  assert.ok(html.includes('/assets/logos/ingenium-footer-geometric.webp'), `${path}: missing the white geometric footer logo.`);
   assert.doesNotMatch(html, /href="\/?#(?:servicios|proyectos|equipo|contacto|nosotros|inicio)"/, `${path}: legacy homepage section link.`);
   for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
     if (!href.startsWith('/')) continue;
@@ -62,6 +63,12 @@ for (const slug of designSlugs) {
   assert.ok(pages.get(path)?.includes('Sin ejecución de obra'), `Design scope missing for ${slug}`);
 }
 assert.ok(!pages.get('/contacto').includes('contact-brand-img'), 'Contact logo must not reserve layout space.');
+const consulting = pages.get('/consultoria');
+assert.ok(consulting.includes('service-detail__hero--centered'), 'Consulting hero must be centered vertically.');
+const designGalleries = [...consulting.matchAll(/<project-gallery\b[^>]*>/g)].map(match => match[0]);
+assert.equal(designGalleries.length, 7, 'All seven design references must remain available.');
+assert.ok(designGalleries.every(tag => tag.includes('image-gallery--compact') && !tag.includes('image-gallery--contain')), 'Design reference images must fill their frames, without contain letterboxing.');
+assert.doesNotMatch(consulting, /<span[^>]*>Diseño de ingeniería<\/span>/, 'Design cards must not repeat the engineering-design caption.');
 const robots = await readFile(resolve(root, 'robots.txt'), 'utf8');
 assert.ok(robots.includes(`${origin}/sitemap-index.xml`));
 assert.ok(!sitemap.includes('/404'), '404 pages must not be indexed.');

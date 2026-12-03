@@ -83,13 +83,13 @@ const { images, title, compact = false, contain = false } = Astro.props;
 </script>
 <style>
   .image-gallery { display: block; min-width: 0; }
-  .image-gallery__frame { position: relative; overflow: hidden; height: clamp(280px,42vw,440px); background: var(--bg-subtle); }
+  .image-gallery__frame { position: relative; overflow: hidden; height: clamp(280px,42vw,440px); background: var(--bg-subtle); box-shadow: 0 3px 14px #1a2b5114; }
   .image-gallery__main, .image-gallery__incoming { display: block; width: 100%; height: 100%; object-fit: cover; }
   .image-gallery__incoming { position: absolute; inset: 0; }
   .image-gallery--contain .image-gallery__main, .image-gallery--contain .image-gallery__incoming { object-fit: contain; }
   .image-gallery--compact .image-gallery__frame { height: auto; aspect-ratio: 16 / 10; }
-  .image-gallery__swap { position: absolute; right: 14px; bottom: 14px; width: clamp(90px,12vw,150px); aspect-ratio: 4 / 3; padding: 3px; border: 1px solid var(--line); background: var(--panel-card); cursor: pointer; box-shadow: 0 8px 20px #1a2b5126; transition: transform .3s; }
-  .image-gallery__swap img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .image-gallery__swap { position: absolute; right: 14px; bottom: 14px; width: clamp(80px,9vw,112px); aspect-ratio: 4 / 3; padding: 0; border: 0; outline: 1px solid #1a2b5126; background: var(--panel-card); cursor: pointer; box-shadow: 0 5px 18px #1a2b512e; transition: transform .3s; }
+  .image-gallery__swap img { width: 100%; height: 100%; display: block; object-fit: cover; }
   .image-gallery__swap > span { position: absolute; right: 4px; bottom: 4px; display: grid; place-items: center; width: 28px; height: 28px; color: var(--bg); background: var(--brand-navy); }
   .image-gallery__swap:hover { transform: translateY(-3px); }
   .image-gallery__swap:active { transform: scale(.98); }

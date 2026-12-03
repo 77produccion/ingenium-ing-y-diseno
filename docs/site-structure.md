@@ -22,7 +22,11 @@ La portada conserva sus secciones como presentación. Los enlaces principales ya
 - `ProjectExperience.astro`: muestra esas referencias en Consultoría.
 - `ProjectGallery.astro`: galería reutilizable en fichas y referencias. Precarga y decodifica la imagen entrante, mantiene la anterior debajo y hace un fundido de 650 ms. Bloquea cambios simultáneos, notifica errores y no oculta la imagen actual al cargar.
 - Las tarjetas enlazan a fichas reales; «Vista rápida» conserva el modal existente sin reemplazar el enlace rastreable.
-- Contacto comparte el formulario existente sin la columna de logo. El footer usa el logo horizontal existente, posicionado de forma absoluta dentro de una caja compacta de 44 px, no el lienzo cuadrado transparente de 1920 px.
+- Contacto comparte el formulario existente sin la columna de logo. El footer recupera la versión blanca con figura geométrica, derivada del archivo original `021026 INGENIUM - LOGO_2026-02.webp`. Solo se recorta el margen transparente y se reduce a `ingenium-footer-geometric.webp` (320 × 281 px). Conserva posición absoluta dentro de una caja de 124 px de alto para no volver a introducir el lienzo cuadrado de 1920 px en el flujo.
+
+### Presentación de diseños
+
+Consultoría utiliza una cuadrícula regular de tres columnas en escritorio, dos en tablet y una en móvil. Las imágenes y miniaturas de las referencias usan `cover`, al igual que las tarjetas de diseño del portafolio; las fichas técnicas conservan su vista completa para consultar el modelo sin recortarlo. Se mantienen los fundidos entre imágenes. Los títulos no repiten la leyenda «Diseño de ingeniería» y muestran una flecha horizontal SVG al hacer hover o recibir foco por teclado. Las sombras suaves separan las imágenes y tarjetas sin marcos gruesos. El hero de Consultoría está centrado verticalmente y alineado a la izquierda.
 
 ## SEO y GEO
 
